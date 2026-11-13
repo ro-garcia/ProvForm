@@ -182,6 +182,67 @@
       min-width: 0;
     }
 
+    .field-hint {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .company-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .company-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      min-height: 44px;
+      margin: 0;
+      padding: 11px 12px;
+      border: 1px solid #d5e1e8;
+      border-radius: 6px;
+      color: #37474f;
+      background: #ffffff;
+      font-weight: 500;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .company-option:hover {
+      border-color: #829aa8;
+      background: #f7fafc;
+    }
+
+    .company-option.is-selected {
+      border-color: var(--brand-dark);
+      background: var(--soft);
+    }
+
+    .company-option:focus-within {
+      outline: 2px solid var(--brand-dark);
+      outline-offset: 2px;
+    }
+
+    .company-option input {
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      flex: 0 0 auto;
+      accent-color: var(--brand-dark);
+    }
+
+    .company-selection-status {
+      min-height: 1.2em;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
     .field.full {
       grid-column: 1 / -1;
     }
@@ -286,7 +347,8 @@
     .bank-group[hidden],
     .doc-group[hidden],
     [data-csc-department-hidden="true"],
-    [data-request-hidden="true"] {
+    [data-request-hidden="true"],
+    [data-exterior-hidden="true"] {
       display: none;
     }
 
@@ -429,6 +491,10 @@
     }
 
     @media (max-width: 520px) {
+      .company-picker {
+        grid-template-columns: 1fr;
+      }
+
       .page {
         width: min(100% - 20px, 1120px);
         margin-top: 16px;
@@ -463,18 +529,19 @@
         <legend>Datos de solicitud</legend>
         <div class="form-grid">
           <div class="field">
-            <label for="proveedor_empresa">Empresa solicitante <span class="required">*</span></label>
-            <select id="proveedor_empresa" name="empresa_solicitante" required>
-              <option value="" selected></option>
-              <option value="REPIMEX S.A.">REPIMEX S.A.</option>
-              <option value="GUATEMAR S.A.">GUATEMAR S.A.</option>
-              <option value="IMC S.A.">IMC S.A.</option>
-              <option value="CENTRO DE SERVICIOS COMPARTIDOS S.A.">CENTRO DE SERVICIOS COMPARTIDOS S.A.</option>
-              <option value="CENTRANS INTERNACIONAL S.A.">CENTRANS INTERNACIONAL S.A.</option>
-              <option value="EMAPAC S.A.">EMAPAC S.A.</option>
-              <option value="TALPORT S.A.">TALPORT S.A.</option>
-              <option value="PROMARES S.A.">PROMARES S.A.</option>
-            </select>
+            <span id="proveedor_empresa_label" class="field-label">Empresa solicitante <span class="required">*</span></span>
+            <div class="company-picker" data-company-picker role="group" aria-labelledby="proveedor_empresa_label" aria-describedby="proveedor_empresa_hint proveedor_empresa_count" aria-required="true">
+              <label class="company-option"><input type="checkbox" value="REPIMEX S.A." data-company-option> <span>REPIMEX S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="GUATEMAR S.A." data-company-option> <span>GUATEMAR S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="IMC S.A." data-company-option> <span>IMC S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="CENTRO DE SERVICIOS COMPARTIDOS S.A." data-company-option> <span>CENTRO DE SERVICIOS COMPARTIDOS S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="CENTRANS INTERNACIONAL S.A." data-company-option> <span>CENTRANS INTERNACIONAL S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="EMAPAC S.A." data-company-option> <span>EMAPAC S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="TALPORT S.A." data-company-option> <span>TALPORT S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="PROMARES S.A." data-company-option> <span>PROMARES S.A.</span></label>
+            </div>
+            <p id="proveedor_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas CSC, también deberás elegir un departamento.</p>
+            <p id="proveedor_empresa_count" class="company-selection-status" data-company-selection role="status" aria-live="polite">Ninguna empresa seleccionada</p>
           </div>
           <div class="field" data-csc-department-field>
             <label for="proveedor_departamento">Departamento solicitante <span class="required">*</span></label>
@@ -599,7 +666,7 @@
         </div>
       </fieldset>
 
-      <fieldset data-after-request-section>
+      <fieldset data-after-request-section data-supplier-tax-section>
         <legend>C. Información tributaria</legend>
         <div class="choice-grid">
           <div><span class="field-label">ISR sobre utilidades <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_isr_utilidades" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_isr_utilidades" value="no"> No</label></div>
@@ -842,18 +909,19 @@
         <legend>Datos de solicitud</legend>
         <div class="form-grid">
           <div class="field">
-            <label for="cliente_empresa">Empresa solicitante <span class="required">*</span></label>
-            <select id="cliente_empresa" name="empresa_solicitante" required>
-              <option value="" selected></option>
-              <option value="REPIMEX S.A.">REPIMEX S.A.</option>
-              <option value="GUATEMAR S.A.">GUATEMAR S.A.</option>
-              <option value="IMC S.A.">IMC S.A.</option>
-              <option value="CENTRO DE SERVICIOS COMPARTIDOS S.A.">CENTRO DE SERVICIOS COMPARTIDOS S.A.</option>
-              <option value="CENTRANS INTERNACIONAL S.A.">CENTRANS INTERNACIONAL S.A.</option>
-              <option value="EMAPAC S.A.">EMAPAC S.A.</option>
-              <option value="TALPORT S.A.">TALPORT S.A.</option>
-              <option value="PROMARES S.A.">PROMARES S.A.</option>
-            </select>
+            <span id="cliente_empresa_label" class="field-label">Empresa solicitante <span class="required">*</span></span>
+            <div class="company-picker" data-company-picker role="group" aria-labelledby="cliente_empresa_label" aria-describedby="cliente_empresa_hint cliente_empresa_count" aria-required="true">
+              <label class="company-option"><input type="checkbox" value="REPIMEX S.A." data-company-option> <span>REPIMEX S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="GUATEMAR S.A." data-company-option> <span>GUATEMAR S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="IMC S.A." data-company-option> <span>IMC S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="CENTRO DE SERVICIOS COMPARTIDOS S.A." data-company-option> <span>CENTRO DE SERVICIOS COMPARTIDOS S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="CENTRANS INTERNACIONAL S.A." data-company-option> <span>CENTRANS INTERNACIONAL S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="EMAPAC S.A." data-company-option> <span>EMAPAC S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="TALPORT S.A." data-company-option> <span>TALPORT S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="PROMARES S.A." data-company-option> <span>PROMARES S.A.</span></label>
+            </div>
+            <p id="cliente_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas CSC, también deberás elegir un departamento.</p>
+            <p id="cliente_empresa_count" class="company-selection-status" data-company-selection role="status" aria-live="polite">Ninguna empresa seleccionada</p>
           </div>
           <div class="field" data-csc-department-field>
             <label for="cliente_departamento">Departamento solicitante <span class="required">*</span></label>
@@ -911,9 +979,9 @@
           <div class="field" data-inactivation-excluded><label for="cliente_puesto_comercial">Puesto del contacto comercial <span class="required">*</span></label><input id="cliente_puesto_comercial" name="puesto_contacto_comercial" type="text" required></div>
           <div class="field" data-inactivation-excluded><label for="cliente_telefono_comercial">Teléfono del contacto comercial <span class="required">*</span></label><input id="cliente_telefono_comercial" name="telefono_contacto_comercial" type="tel" required></div>
           <div class="field" data-inactivation-excluded><label for="cliente_email_comercial">Correo electrónico del contacto comercial <span class="required">*</span></label><input id="cliente_email_comercial" name="correo_contacto_comercial" type="email" required></div>
-          <div class="field" data-inactivation-excluded><label for="cliente_contacto_conta">Nombre de contacto de contabilidad <span class="required">*</span></label><input id="cliente_contacto_conta" name="nombre_contacto_contabilidad" type="text" required></div>
+          <div class="field" data-inactivation-excluded><label for="cliente_contacto_pago">Nombre de contacto de pago <span class="required">*</span></label><input id="cliente_contacto_pago" name="nombre_contacto_contabilidad" type="text" required></div>
           <div class="field" data-inactivation-excluded><label for="cliente_puesto_conta">Puesto del contacto de contabilidad <span class="required">*</span></label><input id="cliente_puesto_conta" name="puesto_contacto_contabilidad" type="text" required></div>
-          <div class="field" data-inactivation-excluded><label for="cliente_telefono_conta">Teléfono del contacto de contabilidad <span class="required">*</span></label><input id="cliente_telefono_conta" name="telefono_contacto_contabilidad" type="tel" required></div>
+          <div class="field" data-inactivation-excluded><label for="cliente_telefono_pago">Teléfono del contacto de pago <span class="required">*</span></label><input id="cliente_telefono_pago" name="telefono_contacto_contabilidad" type="tel" required></div>
           <div class="field" data-inactivation-excluded><label for="cliente_email_conta">Correo electrónico del contacto de contabilidad <span class="required">*</span></label><input id="cliente_email_conta" name="correo_contacto_contabilidad" type="email" required></div>
           <div class="field" data-inactivation-excluded><label for="cliente_web">Página web</label><input id="cliente_web" name="pagina_web" type="url"></div>
           <div class="field" data-inactivation-excluded>
@@ -1181,13 +1249,33 @@
       return hasRequestType;
     }
 
+    function syncSupplierTaxSection(form) {
+      if (form.dataset.formType !== 'proveedor') return;
+
+      const taxSection = form.querySelector('[data-supplier-tax-section]');
+      const group = form.querySelector('[data-group-select]');
+      if (!taxSection || !group) return;
+
+      const sectionIsVisible = taxSection.dataset.requestHidden !== 'true';
+      const isForeignSupplier = group.value === 'exterior';
+      setContainerEnabled(taxSection, sectionIsVisible && !isForeignSupplier);
+      const shouldHideSection = sectionIsVisible && isForeignSupplier;
+      taxSection.dataset.exteriorHidden = String(shouldHideSection);
+      taxSection.setAttribute('aria-hidden', String(shouldHideSection));
+      taxSection.setAttribute('aria-disabled', String(shouldHideSection));
+    }
+
     function syncCscDepartment(form) {
+      const companyPicker = form.querySelector('[data-company-picker]');
       const company = form.querySelector('[name="empresa_solicitante"]');
       const department = form.querySelector('[data-csc-department]');
       const departmentField = form.querySelector('[data-csc-department-field]');
-      if (!company || !department) return;
+      if (!department || (!companyPicker && !company)) return;
 
-      const isCsc = company.value === 'CENTRO DE SERVICIOS COMPARTIDOS S.A.';
+      const selectedCompanies = companyPicker
+        ? Array.from(companyPicker.querySelectorAll('[data-company-option]:checked'), (option) => option.value)
+        : [company.value].filter(Boolean);
+      const isCsc = selectedCompanies.includes('CENTRO DE SERVICIOS COMPARTIDOS S.A.');
       if (departmentField) {
         departmentField.dataset.cscDepartmentHidden = String(!isCsc);
       }
@@ -1197,6 +1285,29 @@
       if (!isCsc) {
         department.value = '';
       }
+    }
+
+    function syncCompanyPicker(form) {
+      const picker = form.querySelector('[data-company-picker]');
+      if (!picker) return [];
+
+      const options = Array.from(picker.querySelectorAll('[data-company-option]'));
+      const selectedOptions = options.filter((option) => option.checked);
+      options.forEach((option) => {
+        option.closest('.company-option')?.classList.toggle('is-selected', option.checked);
+      });
+
+      const validationControl = options[0];
+      validationControl?.setCustomValidity(selectedOptions.length ? '' : 'Selecciona al menos una empresa.');
+
+      const status = form.querySelector('[data-company-selection]');
+      if (status) {
+        status.textContent = selectedOptions.length === 0
+          ? 'Ninguna empresa seleccionada'
+          : `${selectedOptions.length} ${selectedOptions.length === 1 ? 'empresa seleccionada' : 'empresas seleccionadas'}`;
+      }
+
+      return selectedOptions.map((option) => option.value);
     }
 
     function syncBankTypeFromGroup(form) {
@@ -1235,8 +1346,10 @@
     }
 
     function syncForm(form) {
+      syncCompanyPicker(form);
       syncCscDepartment(form);
       const hasRequestType = syncRequestSections(form);
+      syncSupplierTaxSection(form);
       const isSupplierOrCustomerInactivation = ['proveedor', 'cliente'].includes(form.dataset.formType)
         && form.querySelector('input[name^="tipo_solicitud_"]:checked')?.value === 'inactivacion';
       if (!hasRequestType || isSupplierOrCustomerInactivation) return;
@@ -1308,13 +1421,29 @@
         values[control.name] = control.value;
       });
 
-      const empresaCodigo = getCompanyCode(values.empresa_solicitante);
+      const companyPicker = form.querySelector('[data-company-picker]');
+      const hasMultipleCompanies = Boolean(companyPicker);
+      const selectedCompanies = companyPicker
+        ? Array.from(companyPicker.querySelectorAll('[data-company-option]:checked'), (option) => option.value)
+        : (Array.isArray(values.empresa_solicitante)
+          ? values.empresa_solicitante
+          : [values.empresa_solicitante].filter(Boolean));
+      const cscCompany = 'CENTRO DE SERVICIOS COMPARTIDOS S.A.';
+      const routingCompany = selectedCompanies.includes(cscCompany) ? cscCompany : (selectedCompanies[0] || '');
+      const companyDisplayName = selectedCompanies.join('; ');
+      const companyCodes = selectedCompanies.map(getCompanyCode);
+      const empresaCodigo = routingCompany ? getCompanyCode(routingCompany) : '';
+      values.empresa_solicitante = companyDisplayName;
       values.empresa_codigo = empresaCodigo;
+      if (hasMultipleCompanies) {
+        values.empresas_solicitantes = selectedCompanies;
+        values.empresas_codigo = companyCodes;
+      }
 
-      return {
+      const payload = {
         formulario: form.dataset.formType,
         fecha_envio: new Date().toISOString(),
-        empresa_solicitante: values.empresa_solicitante || '',
+        empresa_solicitante: companyDisplayName,
         empresa_codigo: empresaCodigo,
         tipo_solicitud: values[`tipo_solicitud_${form.dataset.formType}`] || (form.dataset.formType === 'caja_chica' ? 'creacion_caja_chica' : ''),
         solicitado_por: values.solicitado_por || '',
@@ -1322,6 +1451,11 @@
         datos: values,
         archivos: files,
       };
+      if (hasMultipleCompanies) {
+        payload.empresas_solicitantes = selectedCompanies;
+        payload.empresas_codigo = companyCodes;
+      }
+      return payload;
     }
 
     async function sendToPowerAutomate(form, status) {
