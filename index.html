@@ -394,6 +394,7 @@
 
     .bank-group[hidden],
     .doc-group[hidden],
+    .file-item[data-patente-hidden="true"],
     [data-csc-department-hidden="true"],
     [data-request-hidden="true"],
     [data-exterior-hidden="true"] {
@@ -832,7 +833,7 @@
           <h3 class="subsection-title">Persona jurídica</h3>
           <div class="file-grid">
             <label class="file-item">RTU actualizado / Identificador fiscal (Requerido) <span class="required">*</span><input name="proveedor_doc_juridica_rtu" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
-            <label class="file-item">Patente de Comercio (Locales y del Exterior) (Requerido)<span class="required">*</span><input name="proveedor_doc_juridica_patente" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+            <label class="file-item" data-local-juridica-patent data-patente-hidden="true">Patentes de Comercio y Sociedad (Requerido) <span class="required">*</span><input name="proveedor_doc_juridica_patente" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
             <label class="file-item">Identificación del representante legal o mandatario (Requerido) <span class="required">*</span><input name="proveedor_doc_juridica_identificacion" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
             <label class="file-item">Nombramiento vigente del representante legal o mandatario (Requerido)<span class="required">*</span><input name="proveedor_doc_juridica_nombramiento" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
             <label class="file-item">Certificación bancaria (Requerido) <span class="required">*</span><input name="proveedor_doc_juridica_bancaria" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
@@ -1195,7 +1196,7 @@
           <h3 class="subsection-title">Persona jurídica</h3>
           <div class="file-grid">
             <label class="file-item">RTU actualizado / Identificador fiscal <span class="required">*</span><input name="cliente_doc_juridica_rtu" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
-            <label class="file-item">Patente de comercio <span class="required">*</span><input name="cliente_doc_juridica_patente" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+            <label class="file-item" data-local-juridica-patent data-patente-hidden="true">Patentes de Comercio y Sociedad <span class="required">*</span><input name="cliente_doc_juridica_patente" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
             <label class="file-item">Identificación del representante legal o mandatario <span class="required">*</span><input name="cliente_doc_juridica_identificacion" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
             <label class="file-item">Nombramiento vigente del representante legal o mandatario <span class="required">*</span><input name="cliente_doc_juridica_nombramiento" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
             <label class="file-item">Certificación bancaria <span class="required">*</span><input name="cliente_doc_juridica_bancaria" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
@@ -1458,11 +1459,18 @@
     function syncDocumentation(form) {
       const selected = form.querySelector('[data-person-type]:checked');
       const personType = selected ? selected.value : '';
+      const group = form.querySelector('[data-group-select]')?.value || '';
 
       form.querySelectorAll('[data-doc-group]').forEach((group) => {
         const show = personType && group.dataset.docGroup === personType;
         group.hidden = !show;
         setContainerEnabled(group, show);
+      });
+
+      const showLocalJuridicalPatent = personType === 'juridica' && group === 'local';
+      form.querySelectorAll('[data-local-juridica-patent]').forEach((field) => {
+        field.dataset.patenteHidden = String(!showLocalJuridicalPatent);
+        setContainerEnabled(field, showLocalJuridicalPatent);
       });
     }
 
