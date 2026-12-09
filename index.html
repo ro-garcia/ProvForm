@@ -162,6 +162,40 @@
       font-weight: 700;
     }
 
+    .section-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .section-toggle::after {
+      content: '−';
+      margin-left: 12px;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .section-toggle[aria-expanded="false"]::after {
+      content: '+';
+    }
+
+    .section-toggle:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    .collapsible-section-content[hidden] {
+      display: none;
+    }
+
     .subsection-title {
       margin: 18px 0 12px;
       color: var(--brand-dark);
@@ -1339,6 +1373,46 @@
       });
     }
 
+    function setCollapsibleSectionExpanded(fieldset, expanded) {
+      const toggle = fieldset.querySelector(':scope > legend > .section-toggle');
+      const content = fieldset.querySelector(':scope > .collapsible-section-content');
+      if (!toggle || !content) return;
+
+      toggle.setAttribute('aria-expanded', String(expanded));
+      content.hidden = !expanded;
+    }
+
+    function initializeCollapsibleSections(form) {
+      form.querySelectorAll(':scope > fieldset').forEach((fieldset) => {
+        const legend = fieldset.querySelector(':scope > legend');
+        if (!legend) return;
+
+        fieldset.dataset.collapsibleSection = 'true';
+        const content = document.createElement('div');
+        content.className = 'collapsible-section-content';
+
+        Array.from(fieldset.childNodes)
+          .filter((node) => node !== legend)
+          .forEach((node) => content.appendChild(node));
+
+        const title = document.createElement('span');
+        title.textContent = legend.textContent.trim();
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'section-toggle';
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.appendChild(title);
+        toggle.addEventListener('click', () => {
+          const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+          setCollapsibleSectionExpanded(fieldset, !isExpanded);
+        });
+
+        legend.replaceChildren(toggle);
+        fieldset.appendChild(content);
+      });
+    }
+
     function syncRequestSections(form) {
       const selectedRequestType = form.querySelector('input[name^="tipo_solicitud_"]:checked')?.value || '';
       const hasRequestType = form.dataset.formType === 'caja_chica' || Boolean(selectedRequestType);
@@ -1485,6 +1559,16 @@
 
       syncBankGroups(form);
       syncDocumentation(form);
+    }
+
+    function expandFirstInvalidSection(form) {
+      const invalidControl = Array.from(form.elements).find((control) => (
+        !control.disabled && control.willValidate && !control.validity.valid
+      ));
+      const section = invalidControl?.closest('[data-collapsible-section]');
+      if (section) {
+        setCollapsibleSectionExpanded(section, true);
+      }
     }
 
     function resetFormAfterSubmit(form, status) {
@@ -1635,6 +1719,7 @@
     }
 
     forms.forEach((form) => {
+      initializeCollapsibleSections(form);
       form.addEventListener('change', (event) => {
         if (event.target.matches('[data-group-select]')) {
           syncBankTypeFromGroup(form);
@@ -1646,6 +1731,7 @@
         syncForm(form);
 
         if (!form.checkValidity()) {
+          expandFirstInvalidSection(form);
           form.reportValidity();
           return;
         }
