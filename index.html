@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="assets/csc-logo.png">
   <title>CSC S.A. | Formularios de creación</title>
   <style>
     :root {
@@ -168,6 +169,16 @@
       font-weight: 700;
     }
 
+    .foreign-bank-section + .foreign-bank-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .foreign-bank-section .subsection-title {
+      margin-top: 0;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -188,6 +199,7 @@
       font-size: 0.84rem;
       line-height: 1.4;
     }
+
 
     .company-picker {
       display: grid;
@@ -310,6 +322,42 @@
       align-items: flex-start;
       margin: 0;
       font-weight: 700;
+    }
+
+    [data-supplier-tax-section] .choice-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 12px;
+    }
+
+    .tax-question {
+      min-width: 0;
+    }
+
+    .tax-question .field-label {
+      min-height: 2.6em;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      line-height: 1.3;
+    }
+
+    .tax-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    [data-supplier-tax-section] .choice {
+      min-height: 38px;
+      padding: 7px 8px;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    [data-supplier-tax-section] .choice input {
+      width: 16px;
+      height: 16px;
+      margin-top: 0;
     }
 
     .choice input {
@@ -504,19 +552,31 @@
         padding: 28px 18px;
       }
     }
+
+    @media (max-width: 860px) {
+      [data-supplier-tax-section] .choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      [data-supplier-tax-section] .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <main class="page">
     <section class="hero" aria-labelledby="page-title">
       <img class="logo" src="assets/csc-logo.png" alt="CSC S.A.">
-      <h1 id="page-title">Formularios para alta de Clientes y Proveedores</h1>
+      <h1 id="page-title">Formularios de alta, modificación e inactivación para Proveedores, Clientes y Caja Chica</h1>
     </section>
 
     <nav class="switcher" aria-label="Selector de formulario">
       <button type="button" data-target="form-proveedor" aria-pressed="true">Formulario alta de Proveedores</button>
       <button type="button" data-target="form-cliente" aria-pressed="false">Formulario alta de Clientes</button>
-      <!-- <button type="button" data-target="form-caja-chica" aria-pressed="false">Proveedor de caja chica</button> -->
+      <button type="button" data-target="form-caja-chica" aria-pressed="false">Formulario de proveedor de caja chica</button>
 
     </nav>
 
@@ -528,7 +588,7 @@
       <fieldset>
         <legend>Datos de solicitud</legend>
         <div class="form-grid">
-          <div class="field">
+          <div class="field full">
             <span id="proveedor_empresa_label" class="field-label">Empresa solicitante <span class="required">*</span></span>
             <div class="company-picker" data-company-picker role="group" aria-labelledby="proveedor_empresa_label" aria-describedby="proveedor_empresa_hint proveedor_empresa_count" aria-required="true">
               <label class="company-option"><input type="checkbox" value="REPIMEX S.A." data-company-option> <span>REPIMEX S.A.</span></label>
@@ -539,11 +599,13 @@
               <label class="company-option"><input type="checkbox" value="EMAPAC S.A." data-company-option> <span>EMAPAC S.A.</span></label>
               <label class="company-option"><input type="checkbox" value="TALPORT S.A." data-company-option> <span>TALPORT S.A.</span></label>
               <label class="company-option"><input type="checkbox" value="PROMARES S.A." data-company-option> <span>PROMARES S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="EOLICO SAN ANTONIO" data-company-option> <span>EOLICO SAN ANTONIO</span></label>
+              <label class="company-option"><input type="checkbox" value="JOYA GRANDE" data-company-option> <span>JOYA GRANDE</span></label>
             </div>
-            <p id="proveedor_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas CSC, también deberás elegir un departamento.</p>
+            <p id="proveedor_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas Centro de Servicios Compartidos S.A., también deberás elegir el departamento.</p>
             <p id="proveedor_empresa_count" class="company-selection-status" data-company-selection role="status" aria-live="polite">Ninguna empresa seleccionada</p>
           </div>
-          <div class="field" data-csc-department-field>
+          <div class="field full" data-csc-department-field>
             <label for="proveedor_departamento">Departamento solicitante <span class="required">*</span></label>
             <select id="proveedor_departamento" name="departamento_solicitante" required disabled data-csc-department>
               <option value="" selected>Seleccione departamento</option>
@@ -669,14 +731,38 @@
       <fieldset data-after-request-section data-supplier-tax-section>
         <legend>C. Información tributaria</legend>
         <div class="choice-grid">
-          <div><span class="field-label">ISR sobre utilidades <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_isr_utilidades" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_isr_utilidades" value="no"> No</label></div>
-          <div><span class="field-label">ISR opcional simplificado <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_isr_simplificado" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_isr_simplificado" value="no"> No</label></div>
-          <div><span class="field-label">Pequeño contribuyente <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_pequeno_contribuyente" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_pequeno_contribuyente" value="no"> No</label></div>
-          <div><span class="field-label">Exento <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_exento" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_exento" value="no"> No</label></div>
-          <div><span class="field-label">¿Es agente retenedor? <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_agente_retenedor" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_agente_retenedor" value="no"> No</label></div>
-          <div><span class="field-label">¿Aplica retención de ISR local? <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_retencion_isr_local" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_retencion_isr_local" value="no"> No</label></div>
-          <div><span class="field-label">¿Aplica retención de ISR del exterior? <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_retencion_isr_exterior" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_retencion_isr_exterior" value="no"> No</label></div>
-          <div><span class="field-label">¿Aplica retención de IVA? <span class="required">*</span></span><label class="choice"><input type="radio" name="proveedor_retencion_iva" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_retencion_iva" value="no"> No</label></div>
+          <div class="tax-question">
+            <span class="field-label">ISR sobre utilidades <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_isr_utilidades" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_isr_utilidades" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">ISR opcional simplificado <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_isr_simplificado" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_isr_simplificado" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">Pequeño contribuyente <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_pequeno_contribuyente" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_pequeno_contribuyente" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">Exento <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_exento" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_exento" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">¿Es agente retenedor? <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_agente_retenedor" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_agente_retenedor" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">¿Aplica retención de ISR local? <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_retencion_isr_local" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_retencion_isr_local" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">¿Aplica retención de ISR del exterior? <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_retencion_isr_exterior" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_retencion_isr_exterior" value="no"> No</label></div>
+          </div>
+          <div class="tax-question">
+            <span class="field-label">¿Aplica retención de IVA? <span class="required">*</span></span>
+            <div class="tax-options"><label class="choice"><input type="radio" name="proveedor_retencion_iva" value="si" required> Sí</label><label class="choice"><input type="radio" name="proveedor_retencion_iva" value="no"> No</label></div>
+          </div>
         </div>
       </fieldset>
 
@@ -692,7 +778,7 @@
         <div class="bank-group bank-national" data-bank-group="national">
           <h3 class="subsection-title">Proveedores nacionales</h3>
           <div class="form-grid">
-            <div class="field"><label for="proveedor_banco_local">Nombre del banco <span class="required">*</span></label><input id="proveedor_banco_local" name="banco_local" type="text" required></div>
+            <div class="field"><label for="proveedor_banco_local">Banco Beneficiario <span class="required">*</span></label><input id="proveedor_banco_local" name="banco_local" type="text" required></div>
             <div class="field"><label for="proveedor_cuenta_local">Número de cuenta <span class="required">*</span></label><input id="proveedor_cuenta_local" name="cuenta_local" type="text" required></div>
             <div class="field"><span class="field-label">Tipo de cuenta <span class="required">*</span></span><label class="choice"><input type="radio" name="tipo_cuenta_local_proveedor" value="monetaria" required> Monetaria</label><label class="choice"><input type="radio" name="tipo_cuenta_local_proveedor" value="ahorro"> Ahorro</label></div>
             <div class="field"><span class="field-label">Moneda <span class="required">*</span></span><label class="choice"><input type="radio" name="moneda_cuenta_local_proveedor" value="GTQ" required> GTQ</label><label class="choice"><input type="radio" name="moneda_cuenta_local_proveedor" value="USD"> USD</label></div>
@@ -702,18 +788,40 @@
         </div>
         <div class="bank-group bank-foreign" data-bank-group="foreign">
           <h3 class="subsection-title">Proveedores extranjeros</h3>
-          <div class="form-grid">
-            <div class="field"><label for="proveedor_banco_ext">Nombre del banco <span class="required">*</span></label><input id="proveedor_banco_ext" name="banco_extranjero" type="text" required></div>
-            <div class="field"><label for="proveedor_pais_banco">País del banco <span class="required">*</span></label><input id="proveedor_pais_banco" name="pais_banco" type="text" required></div>
-            <div class="field full"><label for="proveedor_direccion_banco">Dirección del banco <span class="required">*</span></label><textarea id="proveedor_direccion_banco" name="direccion_banco" required></textarea></div>
-            <div class="field"><label for="proveedor_cuenta_ext">Número de cuenta <span class="required">*</span></label><input id="proveedor_cuenta_ext" name="cuenta_extranjera" type="text" required></div>
-            <div class="field"><label for="proveedor_swift">SWIFT / BIC <span class="required">*</span></label><input id="proveedor_swift" name="swift_bic" type="text" required></div>
-            <div class="field"><label for="proveedor_tipo_cuenta_ext">Tipo de cuenta <span class="required">*</span></label><input id="proveedor_tipo_cuenta_ext" name="tipo_cuenta_extranjera" type="text" required></div>
-            <div class="field"><span class="field-label">Moneda <span class="required">*</span></span><label class="choice"><input type="radio" name="moneda_cuenta_ext_proveedor" value="USD" required> USD</label><label class="choice"><input type="radio" name="moneda_cuenta_ext_proveedor" value="otra"> Otra</label></div>
-            <div class="field"><label for="proveedor_moneda_otra">Otra moneda</label><input id="proveedor_moneda_otra" name="moneda_otra" type="text"></div>
-            <div class="field"><label for="proveedor_nombre_cuenta_ext">Nombre de la cuenta <span class="required">*</span></label><input id="proveedor_nombre_cuenta_ext" name="nombre_cuenta_extranjera" type="text" required></div>
-            <div class="field"><label for="proveedor_notificacion_ext">Correo notificación de pago <span class="required">*</span></label><input id="proveedor_notificacion_ext" name="correo_notificacion_extranjera" type="email" required></div>
-          </div>
+          <section class="foreign-bank-section">
+            <h4 class="subsection-title">Banco intermediario</h4>
+            <div class="form-grid">
+              <div class="field"><label for="proveedor_banco_intermediario">Nombre del Banco Intermediario</label><input id="proveedor_banco_intermediario" name="banco_intermediario" type="text"></div>
+              <div class="field"><label for="proveedor_swift_intermediario">SWIFT del Banco Intermediario</label><input id="proveedor_swift_intermediario" name="swift_banco_intermediario" type="text"></div>
+              <div class="field"><label for="proveedor_aba_intermediario">ABA del Banco Intermediario</label><input id="proveedor_aba_intermediario" name="aba_banco_intermediario" type="text"></div>
+              <div class="field"><label for="proveedor_direccion_intermediario">Dirección del Banco Intermediario</label><textarea id="proveedor_direccion_intermediario" name="direccion_banco_intermediario"></textarea></div>
+              <p class="field-hint full">Si el banco intermediario lo requiere, indique el código SWIFT o ABA que le proporcionaron.</p>
+            </div>
+          </section>
+
+          <section class="foreign-bank-section">
+            <h4 class="subsection-title">Banco beneficiario</h4>
+            <div class="form-grid">
+              <div class="field"><label for="proveedor_cuenta_entre_bancos">Número de cuenta entre bancos</label><input id="proveedor_cuenta_entre_bancos" name="cuenta_entre_bancos" type="text"></div>
+              <div class="field"><label for="proveedor_banco_ext">Banco Beneficiario <span class="required">*</span></label><input id="proveedor_banco_ext" name="banco_extranjero" type="text" required></div>
+              <div class="field"><label for="proveedor_pais_banco">País del Banco Beneficiario <span class="required">*</span></label><input id="proveedor_pais_banco" name="pais_banco" type="text" required></div>
+              <div class="field"><label for="proveedor_swift">SWIFT / BIC del Banco Beneficiario <span class="required">*</span></label><input id="proveedor_swift" name="swift_bic" type="text" required></div>
+              <div class="field full"><label for="proveedor_direccion_banco">Dirección del Banco Beneficiario <span class="required">*</span></label><textarea id="proveedor_direccion_banco" name="direccion_banco" required></textarea></div>
+            </div>
+          </section>
+
+          <section class="foreign-bank-section">
+            <h4 class="subsection-title">Beneficiario final</h4>
+            <div class="form-grid">
+              <div class="field"><label for="proveedor_nombre_cuenta_ext">Nombre de la cuenta del Beneficiario Final <span class="required">*</span></label><input id="proveedor_nombre_cuenta_ext" name="nombre_cuenta_extranjera" type="text" required></div>
+              <div class="field"><label for="proveedor_cuenta_ext">Número de cuenta del Beneficiario Final <span class="required">*</span></label><input id="proveedor_cuenta_ext" name="cuenta_extranjera" type="text" inputmode="numeric" required><p class="field-hint">Formato indicado en la referencia: 10 dígitos.</p></div>
+              <div class="field full"><label for="proveedor_direccion_beneficiario">Dirección del Beneficiario Final <span class="required">*</span></label><textarea id="proveedor_direccion_beneficiario" name="direccion_beneficiario_final" required></textarea></div>
+              <div class="field"><label for="proveedor_tipo_cuenta_ext">Tipo de cuenta <span class="required">*</span></label><input id="proveedor_tipo_cuenta_ext" name="tipo_cuenta_extranjera" type="text" required></div>
+              <div class="field"><span class="field-label">Moneda <span class="required">*</span></span><label class="choice"><input type="radio" name="moneda_cuenta_ext_proveedor" value="USD" required> USD</label><label class="choice"><input type="radio" name="moneda_cuenta_ext_proveedor" value="otra"> Otra</label></div>
+              <div class="field"><label for="proveedor_moneda_otra">Otra moneda</label><input id="proveedor_moneda_otra" name="moneda_otra" type="text"></div>
+              <div class="field"><label for="proveedor_notificacion_ext">Correo notificación de pago <span class="required">*</span></label><input id="proveedor_notificacion_ext" name="correo_notificacion_extranjera" type="email" required></div>
+            </div>
+          </section>
         </div>
       </fieldset>
 
@@ -778,15 +886,11 @@
         </div>
       </fieldset>
 
-      <fieldset data-after-request-section>
-        <legend>Nombre y confirmación del solicitante</legend>
-        <div class="form-grid">
-          <div class="field"><label for="proveedor_nombre_confirmacion_solicitante">Nombre del solicitante <span class="required">*</span></label><input id="proveedor_nombre_confirmacion_solicitante" name="nombre_confirmacion_solicitante" type="text" required></div>
-          <div class="field full">
-            <label class="choice"><input type="checkbox" name="confirmacion_solicitante_proveedor" value="si" required> Al confirmar acepto que toda la información proporcionada es correcta. <span class="required">*</span></label>
-          </div>
+      <div class="form-grid" data-after-request-section>
+        <div class="field full">
+          <label class="choice"><input type="checkbox" name="confirmacion_solicitante_proveedor" value="si" required> Al confirmar acepto que toda la información proporcionada es correcta. <span class="required">*</span></label>
         </div>
-      </fieldset>
+      </div>
 
      <!-- <fieldset data-after-request-section>
         <legend>Uso exclusivo para el equipo de Datos Maestros</legend>
@@ -802,10 +906,9 @@
       </div>
     </form>
 
-    <!-- Formulario temporalmente oculto.
     <form id="form-caja-chica" class="form-panel" data-form-type="caja_chica">
       <div class="form-heading">
-        <h2>Formulario creación de proveedor de caja chica</h2>
+        <h2>Formulario de proveedor de caja chica</h2>
       </div>
 
       <input type="hidden" name="tipo_solicitud_caja_chica" value="creacion_caja_chica">
@@ -813,18 +916,24 @@
       <fieldset>
         <legend>Datos de solicitud</legend>
         <div class="form-grid">
-          <div class="field">
-            <label for="caja_empresa">Empresa solicitante <span class="required">*</span></label>
-            <select id="caja_empresa" name="empresa_solicitante" required>
-              <option value="" selected></option>
-              <option value="REPIMEX S.A.">REPIMEX S.A.</option>
-              <option value="GUATEMAR S.A.">GUATEMAR S.A.</option>
-              <option value="IMC S.A.">IMC S.A.</option>
-              <option value="CENTRO DE SERVICIOS COMPARTIDOS S.A.">CENTRO DE SERVICIOS COMPARTIDOS S.A.</option>
-              <option value="CENTRANS INTERNACIONAL S.A.">CENTRANS INTERNACIONAL S.A.</option>
-            </select>
+          <div class="field full">
+            <span id="caja_empresa_label" class="field-label">Empresa solicitante <span class="required">*</span></span>
+            <div class="company-picker" data-company-picker role="group" aria-labelledby="caja_empresa_label" aria-describedby="caja_empresa_hint caja_empresa_count" aria-required="true">
+              <label class="company-option"><input type="checkbox" value="REPIMEX S.A." data-company-option> <span>REPIMEX S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="GUATEMAR S.A." data-company-option> <span>GUATEMAR S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="IMC S.A." data-company-option> <span>IMC S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="CENTRO DE SERVICIOS COMPARTIDOS S.A." data-company-option> <span>CENTRO DE SERVICIOS COMPARTIDOS S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="CENTRANS INTERNACIONAL S.A." data-company-option> <span>CENTRANS INTERNACIONAL S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="EMAPAC S.A." data-company-option> <span>EMAPAC S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="TALPORT S.A." data-company-option> <span>TALPORT S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="PROMARES S.A." data-company-option> <span>PROMARES S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="EOLICO SAN ANTONIO" data-company-option> <span>EOLICO SAN ANTONIO</span></label>
+              <label class="company-option"><input type="checkbox" value="JOYA GRANDE" data-company-option> <span>JOYA GRANDE</span></label>
+            </div>
+            <p id="caja_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas Centro de Servicios Compartidos S.A., también deberás elegir el departamento.</p>
+            <p id="caja_empresa_count" class="company-selection-status" data-company-selection role="status" aria-live="polite">Ninguna empresa seleccionada</p>
           </div>
-          <div class="field" data-csc-department-field>
+          <div class="field full" data-csc-department-field>
             <label for="caja_departamento">Departamento solicitante <span class="required">*</span></label>
             <select id="caja_departamento" name="departamento_solicitante" required disabled data-csc-department>
               <option value="" selected>Seleccione departamento</option>
@@ -838,7 +947,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="caja_solicitado_por">Solicitado por <span class="required">*</span></label>
+            <label for="caja_solicitado_por">Solicitado Por (Nombre Completo) <span class="required">*</span></label>
             <input id="caja_solicitado_por" name="solicitado_por" type="text" required>
           </div>
           <div class="field">
@@ -853,12 +962,8 @@
       </fieldset>
 
       <fieldset>
-        <legend>A. Datos del proveedor de caja chica</legend>
+        <legend>A. Datos generales del proveedor de Caja Chica</legend>
         <div class="form-grid">
-          <div class="field">
-            <label for="caja_nombre_comercial">Nombre comercial <span class="required">*</span></label>
-            <input id="caja_nombre_comercial" name="nombre_comercial" type="text" required>
-          </div>
           <div class="field">
             <label for="caja_razon_social">Razón social <span class="required">*</span></label>
             <input id="caja_razon_social" name="razon_social" type="text" required>
@@ -867,26 +972,23 @@
             <label for="caja_nit">NIT / Identificador fiscal <span class="required">*</span></label>
             <input id="caja_nit" name="nit_identificador_fiscal" type="text" required>
           </div>
-          <div class="field">
-            <label for="caja_grupo">Grupo <span class="required">*</span></label>
-            <select id="caja_grupo" name="grupo" required>
-              <option value="">Seleccione grupo</option>
-              <option value="local">Local</option>
-              <option value="relacionado">Relacionado</option>
-              <option value="exterior">Exterior</option>
-              <option value="empleado">Empleado</option>
-            </select>
+          <div class="field full">
+            <label for="caja_direccion_fiscal">Dirección fiscal <span class="required">*</span></label>
+            <textarea id="caja_direccion_fiscal" name="direccion_fiscal" required></textarea>
+          </div>
+          <div class="field full">
+            <span class="field-label">Moneda <span class="required">*</span></span>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="moneda_caja_chica" value="GTQ" required> GTQ</label>
+              <label class="choice"><input type="radio" name="moneda_caja_chica" value="USD"> USD</label>
+            </div>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Nombre y confirmación del solicitante</legend>
+        <legend>Confirmación de información</legend>
         <div class="form-grid">
-          <div class="field">
-            <label for="caja_nombre_confirmacion_solicitante">Nombre del solicitante <span class="required">*</span></label>
-            <input id="caja_nombre_confirmacion_solicitante" name="nombre_confirmacion_solicitante" type="text" required>
-          </div>
           <div class="field full">
             <label class="choice"><input type="checkbox" name="confirmacion_solicitante_caja_chica" value="si" required> Al confirmar acepto que toda la información proporcionada es correcta. <span class="required">*</span></label>
           </div>
@@ -898,7 +1000,6 @@
         <button type="submit">Enviar formulario</button>
       </div>
     </form>
-    -->
 
     <form id="form-cliente" class="form-panel" data-form-type="cliente">
       <div class="form-heading">
@@ -908,7 +1009,7 @@
       <fieldset>
         <legend>Datos de solicitud</legend>
         <div class="form-grid">
-          <div class="field">
+          <div class="field full">
             <span id="cliente_empresa_label" class="field-label">Empresa solicitante <span class="required">*</span></span>
             <div class="company-picker" data-company-picker role="group" aria-labelledby="cliente_empresa_label" aria-describedby="cliente_empresa_hint cliente_empresa_count" aria-required="true">
               <label class="company-option"><input type="checkbox" value="REPIMEX S.A." data-company-option> <span>REPIMEX S.A.</span></label>
@@ -919,11 +1020,13 @@
               <label class="company-option"><input type="checkbox" value="EMAPAC S.A." data-company-option> <span>EMAPAC S.A.</span></label>
               <label class="company-option"><input type="checkbox" value="TALPORT S.A." data-company-option> <span>TALPORT S.A.</span></label>
               <label class="company-option"><input type="checkbox" value="PROMARES S.A." data-company-option> <span>PROMARES S.A.</span></label>
+              <label class="company-option"><input type="checkbox" value="EOLICO SAN ANTONIO" data-company-option> <span>EOLICO SAN ANTONIO</span></label>
+              <label class="company-option"><input type="checkbox" value="JOYA GRANDE" data-company-option> <span>JOYA GRANDE</span></label>
             </div>
-            <p id="cliente_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas CSC, también deberás elegir un departamento.</p>
+            <p id="cliente_empresa_hint" class="field-hint">Marca una o más empresas. Si seleccionas Centro de Servicios Compartidos S.A., también deberás elegir el departamento.</p>
             <p id="cliente_empresa_count" class="company-selection-status" data-company-selection role="status" aria-live="polite">Ninguna empresa seleccionada</p>
           </div>
-          <div class="field" data-csc-department-field>
+          <div class="field full" data-csc-department-field>
             <label for="cliente_departamento">Departamento solicitante <span class="required">*</span></label>
             <select id="cliente_departamento" name="departamento_solicitante" required disabled data-csc-department>
               <option value="" selected>Seleccione departamento</option>
@@ -1039,7 +1142,7 @@
         <div class="bank-group bank-national" data-bank-group="national">
           <h3 class="subsection-title">Clientes nacionales</h3>
           <div class="form-grid">
-            <div class="field"><label for="cliente_banco_local">Nombre del banco</label><input id="cliente_banco_local" name="banco_local" type="text"></div>
+            <div class="field"><label for="cliente_banco_local">Banco Beneficiario</label><input id="cliente_banco_local" name="banco_local" type="text"></div>
             <div class="field"><label for="cliente_cuenta_local">Número de cuenta</label><input id="cliente_cuenta_local" name="cuenta_local" type="text"></div>
             <div class="field"><span class="field-label">Tipo de cuenta</span><label class="choice"><input type="radio" name="tipo_cuenta_local_cliente" value="monetaria"> Monetaria</label><label class="choice"><input type="radio" name="tipo_cuenta_local_cliente" value="ahorro"> Ahorro</label></div>
             <div class="field"><span class="field-label">Moneda</span><label class="choice"><input type="radio" name="moneda_cuenta_local_cliente" value="GTQ"> GTQ</label><label class="choice"><input type="radio" name="moneda_cuenta_local_cliente" value="USD"> USD</label></div>
@@ -1049,18 +1152,40 @@
         </div>
         <div class="bank-group bank-foreign" data-bank-group="foreign">
           <h3 class="subsection-title">Clientes extranjeros</h3>
-          <div class="form-grid">
-            <div class="field"><label for="cliente_banco_ext">Nombre del banco</label><input id="cliente_banco_ext" name="banco_extranjero" type="text"></div>
-            <div class="field"><label for="cliente_pais_banco">País del banco</label><input id="cliente_pais_banco" name="pais_banco" type="text"></div>
-            <div class="field full"><label for="cliente_direccion_banco">Dirección del banco</label><textarea id="cliente_direccion_banco" name="direccion_banco"></textarea></div>
-            <div class="field"><label for="cliente_cuenta_ext">Número de cuenta</label><input id="cliente_cuenta_ext" name="cuenta_extranjera" type="text"></div>
-            <div class="field"><label for="cliente_swift">SWIFT / BIC</label><input id="cliente_swift" name="swift_bic" type="text"></div>
-            <div class="field"><label for="cliente_tipo_cuenta_ext">Tipo de cuenta</label><input id="cliente_tipo_cuenta_ext" name="tipo_cuenta_extranjera" type="text"></div>
-            <div class="field"><span class="field-label">Moneda</span><label class="choice"><input type="radio" name="moneda_cuenta_ext_cliente" value="USD"> USD</label><label class="choice"><input type="radio" name="moneda_cuenta_ext_cliente" value="otra"> Otra</label></div>
-            <div class="field"><label for="cliente_moneda_otra">Otra moneda</label><input id="cliente_moneda_otra" name="moneda_otra" type="text"></div>
-            <div class="field"><label for="cliente_nombre_cuenta_ext">Nombre de la cuenta</label><input id="cliente_nombre_cuenta_ext" name="nombre_cuenta_extranjera" type="text"></div>
-            <div class="field"><label for="cliente_notificacion_ext">Correo notificación de pago</label><input id="cliente_notificacion_ext" name="correo_notificacion_extranjera" type="email"></div>
-          </div>
+          <section class="foreign-bank-section">
+            <h4 class="subsection-title">Banco intermediario</h4>
+            <div class="form-grid">
+              <div class="field"><label for="cliente_banco_intermediario">Nombre del Banco Intermediario</label><input id="cliente_banco_intermediario" name="banco_intermediario" type="text"></div>
+              <div class="field"><label for="cliente_swift_intermediario">SWIFT del Banco Intermediario</label><input id="cliente_swift_intermediario" name="swift_banco_intermediario" type="text"></div>
+              <div class="field"><label for="cliente_aba_intermediario">ABA del Banco Intermediario</label><input id="cliente_aba_intermediario" name="aba_banco_intermediario" type="text"></div>
+              <div class="field"><label for="cliente_direccion_intermediario">Dirección del Banco Intermediario</label><textarea id="cliente_direccion_intermediario" name="direccion_banco_intermediario"></textarea></div>
+              <p class="field-hint full">Si el banco intermediario lo requiere, indique el código SWIFT o ABA que le proporcionaron.</p>
+            </div>
+          </section>
+
+          <section class="foreign-bank-section">
+            <h4 class="subsection-title">Banco beneficiario</h4>
+            <div class="form-grid">
+              <div class="field"><label for="cliente_cuenta_entre_bancos">Número de cuenta entre bancos</label><input id="cliente_cuenta_entre_bancos" name="cuenta_entre_bancos" type="text"></div>
+              <div class="field"><label for="cliente_banco_ext">Banco Beneficiario</label><input id="cliente_banco_ext" name="banco_extranjero" type="text"></div>
+              <div class="field"><label for="cliente_pais_banco">País del Banco Beneficiario</label><input id="cliente_pais_banco" name="pais_banco" type="text"></div>
+              <div class="field"><label for="cliente_swift">SWIFT / BIC del Banco Beneficiario</label><input id="cliente_swift" name="swift_bic" type="text"></div>
+              <div class="field full"><label for="cliente_direccion_banco">Dirección del Banco Beneficiario</label><textarea id="cliente_direccion_banco" name="direccion_banco"></textarea></div>
+            </div>
+          </section>
+
+          <section class="foreign-bank-section">
+            <h4 class="subsection-title">Beneficiario final</h4>
+            <div class="form-grid">
+              <div class="field"><label for="cliente_nombre_cuenta_ext">Nombre de la cuenta del Beneficiario Final</label><input id="cliente_nombre_cuenta_ext" name="nombre_cuenta_extranjera" type="text"></div>
+              <div class="field"><label for="cliente_cuenta_ext">Número de cuenta del Beneficiario Final</label><input id="cliente_cuenta_ext" name="cuenta_extranjera" type="text" inputmode="numeric"><p class="field-hint">Formato indicado en la referencia: 10 dígitos.</p></div>
+              <div class="field full"><label for="cliente_direccion_beneficiario">Dirección del Beneficiario Final</label><textarea id="cliente_direccion_beneficiario" name="direccion_beneficiario_final"></textarea></div>
+              <div class="field"><label for="cliente_tipo_cuenta_ext">Tipo de cuenta</label><input id="cliente_tipo_cuenta_ext" name="tipo_cuenta_extranjera" type="text"></div>
+              <div class="field"><span class="field-label">Moneda</span><label class="choice"><input type="radio" name="moneda_cuenta_ext_cliente" value="USD"> USD</label><label class="choice"><input type="radio" name="moneda_cuenta_ext_cliente" value="otra"> Otra</label></div>
+              <div class="field"><label for="cliente_moneda_otra">Otra moneda</label><input id="cliente_moneda_otra" name="moneda_otra" type="text"></div>
+              <div class="field"><label for="cliente_notificacion_ext">Correo notificación de pago</label><input id="cliente_notificacion_ext" name="correo_notificacion_extranjera" type="email"></div>
+            </div>
+          </section>
         </div>
       </fieldset>
 
@@ -1123,15 +1248,11 @@
         </div>
       </fieldset>
 
-      <fieldset data-after-request-section>
-        <legend>Nombre y confirmación del solicitante</legend>
-        <div class="form-grid">
-          <div class="field"><label for="cliente_nombre_confirmacion_solicitante">Nombre del solicitante <span class="required">*</span></label><input id="cliente_nombre_confirmacion_solicitante" name="nombre_confirmacion_solicitante" type="text" required></div>
-          <div class="field full">
-            <label class="choice"><input type="checkbox" name="confirmacion_solicitante_cliente" value="si" required> Al confirmar acepto que toda la información proporcionada es correcta. <span class="required">*</span></label>
-          </div>
+      <div class="form-grid" data-after-request-section>
+        <div class="field full">
+          <label class="choice"><input type="checkbox" name="confirmacion_solicitante_cliente" value="si" required> Al confirmar acepto que toda la información proporcionada es correcta. <span class="required">*</span></label>
         </div>
-      </fieldset>
+      </div>
 
       <!--<fieldset data-after-request-section>
         <legend>Uso exclusivo para el equipo de Datos Maestros</legend>
@@ -1304,7 +1425,7 @@
       if (status) {
         status.textContent = selectedOptions.length === 0
           ? 'Ninguna empresa seleccionada'
-          : `${selectedOptions.length} ${selectedOptions.length === 1 ? 'empresa seleccionada' : 'empresas seleccionadas'}`;
+          : `${selectedOptions.length} ${selectedOptions.length === 1 ? 'empresa seleccionada' : 'empresas seleccionadas'}. Su solicitud se enviará a cada una de las empresas seleccionadas.`;
       }
 
       return selectedOptions.map((option) => option.value);

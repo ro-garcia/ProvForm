@@ -1,5 +1,6 @@
 from pathlib import Path
 import random
+import argparse
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -442,12 +443,55 @@ def build_client_template():
     return doc
 
 
+def build_cashbox_template():
+    doc = setup_doc("FORMULARIO DE PROVEEDOR DE CAJA CHICA")
+
+    add_heading(doc, "Datos de solicitud")
+    add_field_table(
+        doc,
+        [
+            ("Empresa solicitante", "empresa_solicitante"),
+            ("Departamento solicitante", "departamento_solicitante"),
+            ("Solicitado por", "solicitado_por"),
+            ("Correo del solicitante", "correo_solicitante"),
+            ("Fecha de la solicitud", "fecha_solicitud"),
+        ],
+    )
+
+    add_heading(doc, "A. Datos generales del proveedor de caja chica")
+    add_field_table(
+        doc,
+        [
+            ("Razón social", "razon_social"),
+            ("NIT / Identificador fiscal", "nit_identificador_fiscal"),
+            ("Dirección fiscal", "direccion_fiscal"),
+            ("Moneda (GTQ / USD)", "moneda_caja_chica"),
+        ],
+    )
+
+    add_heading(doc, "Confirmación de información")
+    add_field_table(
+        doc,
+        [("Información proporcionada correcta", "confirmacion_solicitante_caja_chica")],
+    )
+
+    return doc
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
-    outputs = [
-        (OUT_DIR / "Plantilla_Proveedor_PowerAutomate.docx", build_supplier_template()),
-        (OUT_DIR / "Plantilla_Cliente_PowerAutomate.docx", build_client_template()),
-    ]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--caja-chica-only", action="store_true")
+    args = parser.parse_args()
+    if args.caja_chica_only:
+        outputs = [
+            (OUT_DIR / "Plantilla_Caja_Chica_PowerAutomate.docx", build_cashbox_template()),
+        ]
+    else:
+        outputs = [
+            (OUT_DIR / "Plantilla_Proveedor_PowerAutomate.docx", build_supplier_template()),
+            (OUT_DIR / "Plantilla_Cliente_PowerAutomate.docx", build_client_template()),
+        ]
     for output, doc in outputs:
         doc.save(output)
         print(output)

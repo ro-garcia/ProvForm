@@ -5,7 +5,7 @@
 Crear una lista, por ejemplo `Solicitudes Datos Maestros`, con estas columnas:
 
 - `Title` (texto): identificador corto de la solicitud.
-- `Formulario` (texto): proveedor o cliente.
+- `Formulario` (texto): proveedor, cliente o caja_chica.
 - `Empresa solicitante` (texto).
 - `Tipo de solicitud` (texto).
 - `Solicitado por` (texto).
@@ -27,6 +27,7 @@ En `Request Body JSON Schema`, usar `Use sample payload to generate schema` y pe
 `power-automate-sample-payload.json`
 
 Si el flujo ya existia antes de agregar `empresa_codigo`, actualizar el esquema del trigger HTTP para que aparezca este campo en contenido dinamico.
+Para habilitar Caja Chica, actualizar el esquema con los campos del ejemplo `power-automate-caja-chica-sample-payload.json`, incluyendo `datos.moneda_caja_chica` como texto.
 
 Guardar el flujo para que Power Automate genere la URL HTTP POST.
 
@@ -237,7 +238,9 @@ Preparar una plantilla por formulario:
 
 - `Plantilla_Proveedor_PowerAutomate.docx`
 - `Plantilla_Cliente_PowerAutomate.docx`
-- `Plantilla_Caja_Chica.docx` cuando se defina ese proceso.
+- `Plantilla_Caja_Chica_PowerAutomate.docx`
+
+`Caja Chica` sigue una ruta directa: genera el Word y lo envía por correo sin pasar por aprobación. La condición para esa ruta debe ir antes de `Enviar correo electrónico con opciones`.
 
 En Word, activar la pestana `Programador` / `Developer`, insertar `Plain Text Content Control` donde deba ir cada dato y en `Propiedades` colocar el `Titulo` o `Tag` con nombres como:
 
@@ -302,7 +305,8 @@ Crear casos:
 
 - `proveedor`
 - `cliente`
-- `caja_chica`
+
+`caja_chica` se atiende antes de la aprobación; sigue los pasos de la sección 9A.
 
 Dentro de `proveedor`, agregar la accion de Word Online:
 
@@ -359,6 +363,37 @@ Documento generado por la accion Rellenar una plantilla de Microsoft Word
 ```
 
 Agregar `Obtener contenido del archivo` usando el `body/Id` del archivo creado.
+
+## 9A. Caja Chica, generar y enviar Word sin aprobación
+
+Antes de `Enviar correo electrónico con opciones`, agrega una `Condición`:
+
+```text
+triggerBody()?['formulario'] es igual a caja_chica
+```
+
+En `True`, configura esta ruta directa:
+
+1. `Rellenar una plantilla de Microsoft Word` con `Plantilla_Caja_Chica_PowerAutomate.docx`.
+2. Mapear sus controles con estos valores:
+
+```text
+empresa_solicitante = triggerBody()?['empresa_solicitante']
+departamento_solicitante = coalesce(triggerBody()?['datos']?['departamento_solicitante'], '')
+solicitado_por = triggerBody()?['solicitado_por']
+correo_solicitante = triggerBody()?['correo_solicitante']
+fecha_solicitud = triggerBody()?['datos']?['fecha_solicitud']
+razon_social = triggerBody()?['datos']?['razon_social']
+nit_identificador_fiscal = triggerBody()?['datos']?['nit_identificador_fiscal']
+direccion_fiscal = triggerBody()?['datos']?['direccion_fiscal']
+moneda_caja_chica = triggerBody()?['datos']?['moneda_caja_chica']
+confirmacion_solicitante_caja_chica = triggerBody()?['datos']?['confirmacion_solicitante_caja_chica']
+```
+
+3. `Crear archivo` en SharePoint o OneDrive y después `Obtener contenido del archivo`.
+4. Enviar el Word con `Enviar correo electrónico (V2)`, adjuntando el archivo generado. Define el destinatario del proceso; para devolverlo a quien llenó el formulario, usa `triggerBody()?['correo_solicitante']`.
+
+En `False`, conserva el flujo actual de proveedor y cliente con opciones de aprobación. No agregues una acción de aprobación en la rama `True` de Caja Chica.
 
 ## 10. Correo final despues de aprobar
 

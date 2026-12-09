@@ -1,0 +1,40 @@
+{
+  "formulario": "caja_chica",
+  "fecha_envio": "2026-12-07T15:00:00.000Z",
+  "empresa_solicitante": "REPIMEX S.A.; CENTRO DE SERVICIOS COMPARTIDOS S.A.",
+  "empresa_codigo": "CSC",
+  "empresas_solicitantes": [
+    "REPIMEX S.A.",
+    "CENTRO DE SERVICIOS COMPARTIDOS S.A."
+  ],
+  "empresas_codigo": [
+    "RX",
+    "CSC"
+  ],
+  "tipo_solicitud": "creacion_caja_chica",
+  "solicitado_por": "Nombre Apellido",
+  "correo_solicitante": "solicitante@example.com",
+  "datos": {
+    "empresa_solicitante": "REPIMEX S.A.; CENTRO DE SERVICIOS COMPARTIDOS S.A.",
+    "empresa_codigo": "CSC",
+    "empresas_solicitantes": [
+      "REPIMEX S.A.",
+      "CENTRO DE SERVICIOS COMPARTIDOS S.A."
+    ],
+    "empresas_codigo": [
+      "RX",
+      "CSC"
+    ],
+    "departamento_solicitante": "FINANZAS",
+    "solicitado_por": "Nombre Apellido",
+    "correo_solicitante": "solicitante@example.com",
+    "fecha_solicitud": "2026-12-07",
+    "tipo_solicitud_caja_chica": "creacion_caja_chica",
+    "razon_social": "Proveedor de Caja Chica, S.A.",
+    "nit_identificador_fiscal": "1234567-8",
+    "direccion_fiscal": "Dirección fiscal del proveedor",
+    "moneda_caja_chica": "GTQ",
+    "confirmacion_solicitante_caja_chica": "si"
+  },
+  "archivos": []
+}

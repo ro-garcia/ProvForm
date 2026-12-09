@@ -34,7 +34,6 @@
     "razon_social": "Proveedor Ejemplo S.A.",
     "nit_identificador_fiscal": "1234567-8",
     "grupo": "local",
-    "nombre_confirmacion_solicitante": "Nombre Apellido",
     "confirmacion_solicitante_proveedor": "si"
   },
   "archivos": [

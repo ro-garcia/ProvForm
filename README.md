@@ -20,14 +20,18 @@ La URL del trigger contiene una firma privada. `config.local.js` está excluido 
 
 - `index.html`: interfaz y lógica de los formularios.
 - `assets/csc-logo.png`: identidad visual usada por la página.
-- `plantillas_power_automate/`: plantillas Word de proveedor y cliente.
+- `plantillas_power_automate/`: plantillas Word de proveedor, cliente y Caja Chica.
 - `power-automate-flow.md`: notas de configuración del flujo.
 - `power-automate-sample-payload.json`: ejemplo de estructura de solicitud.
 - `guia_tecnica_para_guia_usuario.md`: referencia funcional para documentar los formularios.
-- `tools/build_word_templates.py`: generador de las plantillas Word.
+- `tools/build_word_templates.py`: generador de las plantillas Word. Usa `--caja-chica-only` para generar solo la plantilla de Caja Chica.
 
 ## Integración
 
 El sitio envía la solicitud al endpoint configurado en `config.local.js`. La recepción, el guardado y las aprobaciones dependen de Power Automate y de la configuración de Microsoft 365.
 
 Este repositorio contiene el código fuente. No se configuró GitHub Pages porque el formulario requiere una URL privada de Power Automate para enviar solicitudes.
+
+## Entrega a producción
+
+Consulta [`ENTREGA_PRODUCCION.md`](ENTREGA_PRODUCCION.md) para el contenido del paquete, la configuración externa pendiente y los pasos de traspaso al equipo de producción.
